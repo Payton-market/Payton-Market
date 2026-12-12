@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092b50">
+  <meta name="description" content="Payton Market — O mercado digital de Angola.">
+  <title>Payton Market — O mercado digital de Angola</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <div class="topline">🇦🇴 O mercado digital de Angola <span>Negocie directamente com o vendedor</span></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Payton Market início"><span class="brand-mark">P</span><span><b>PAYTON <i>MARKET</i></b><small>O mercado digital de Angola</small></span></a>
+    <form id="search-form" class="search"><input id="search-input" type="search" placeholder="O que procura hoje?" aria-label="Pesquisar anúncios"><button>Pesquisar</button></form>
+    <nav class="head-actions"><button class="btn btn-outline" id="account-btn">Entrar</button><button class="btn btn-gold" id="publish-btn">＋ Publicar anúncio</button></nav>
+  </header>
+  <nav class="nav"><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#anuncios">Anúncios</a><a href="#seguranca">Segurança</a><a href="#contactos">Contactos</a><button id="my-account-btn" class="nav-account">A minha conta</button></nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy"><span class="eyebrow">COMPRA E VENDA EM ANGOLA</span><h1>Encontre. Compare.<br><em>Contacte directamente.</em></h1><p>Descubra produtos e serviços anunciados por vendedores em todo o país.</p><div class="hero-actions"><a class="btn btn-gold" href="#anuncios">Explorar anúncios</a><button class="btn btn-light" id="hero-publish">Publicar gratuitamente</button></div><small class="hero-note">O Payton Market é uma vitrine. Pagamentos e entregas são combinados entre as partes.</small></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-circle"><span>PM</span><b>ANGOLA</b></div><div class="float-card">🔎 <strong>Encontre oportunidades</strong></div><div class="float-card second">💬 <strong>Fale com vendedores</strong></div></div>
+    </section>
+
+    <section class="trust-row"><div><b>🇦🇴</b><span><strong>Feito para Angola</strong><small>Províncias e municípios</small></span></div><div><b>🔍</b><span><strong>Pesquisa simples</strong><small>Filtros por categoria e preço</small></span></div><div><b>🤝</b><span><strong>Contacto directo</strong><small>Negociação entre utilizadores</small></span></div></section>
+
+    <section class="section" id="categorias"><div class="section-heading"><div><span class="eyebrow blue">EXPLORE</span><h2>Comprar por categoria</h2><p>Escolha uma categoria para encontrar o que procura.</p></div></div><div class="category-grid" id="category-grid"></div></section>
+
+    <section class="section listings" id="anuncios"><div class="section-heading"><div><span class="eyebrow blue">VITRINE</span><h2>Anúncios disponíveis</h2><p>São apresentados anúncios aprovados pela moderação.</p></div><span id="listing-count" class="muted"></span></div>
+      <div class="filters"><select id="filter-category"><option value="">Todas as categorias</option></select><select id="filter-province"><option value="">Todas as províncias</option></select><input id="filter-min" type="number" min="0" placeholder="Preço mínimo (Kz)"><input id="filter-max" type="number" min="0" placeholder="Preço máximo (Kz)"><select id="filter-sort"><option value="newest">Mais recentes</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option></select><button id="apply-filters" class="btn btn-primary">Aplicar filtros</button></div>
+      <div id="listing-grid" class="product-grid"><div class="loading">A carregar anúncios…</div></div>
+    </section>
+
+    <section class="seller-banner"><div><span class="eyebrow">TEM ALGO PARA VENDER?</span><h2>Mostre os seus produtos a Angola.</h2><p>Crie uma conta, publique o seu anúncio e receba contactos directamente dos interessados.</p></div><button class="btn btn-gold" id="banner-publish">Começar a publicar →</button></section>
+    <section class="section safety" id="seguranca"><div class="safety-icon">🛡️</div><div><h2>Negocie com segurança</h2><p>Veja o produto antes de pagar, confirme a identidade do vendedor e desconfie de ofertas demasiado boas. Não partilhe códigos de confirmação. O Payton Market não recebe pagamentos nem organiza entregas; comprador e vendedor combinam esses detalhes directamente.</p><a href="/termos.html">Ler termos e avisos de segurança</a></div></section>
+  </main>
+
+  <footer id="contactos"><div class="footer-main"><div class="brand footer-brand"><span class="brand-mark">P</span><span><b>PAYTON <i>MARKET</i></b><small>O mercado digital de Angola</small></span></div><div><b>Explorar</b><a href="#categorias">Categorias</a><a href="#anuncios">Anúncios</a></div><div><b>Ajuda</b><a href="/termos.html">Termos de utilização</a><a href="/privacidade.html">Privacidade</a></div><div><b>Suporte oficial</b><a target="_blank" rel="noopener" href="https://wa.me/244972193079">WhatsApp +244 972 193 079</a></div></div><div class="copyright">© <span id="year"></span> Payton Market. O mercado digital de Angola.</div></footer>
+
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

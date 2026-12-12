@@ -1,0 +1,10 @@
+{
+  "name": "Payton Market",
+  "short_name": "Payton",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#092b50",
+  "lang": "pt-AO",
+  "description": "O mercado digital de Angola"
+}
