@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAYTON | Owner Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+button,input{font:inherit}
+.login{max-width:400px;margin:70px auto;background:white;
+padding:28px;border-radius:16px;box-shadow:0 5px 25px #0001}
+input{width:100%;padding:13px;margin:9px 0;border:1px solid #cbd5e1;border-radius:8px}
+button{padding:12px 16px;border:0;border-radius:8px;
+background:#155eef;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#panel{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;
+background:#102448;color:white;padding:25px 18px}
+.brand{font-size:23px;font-weight:bold;margin-bottom:5px}
+.sub{color:#9db7df;font-size:11px;margin-bottom:35px}
+.nav{display:block;padding:13px;color:#dbeafe;
+border-radius:8px;margin:5px 0}
+.nav.active{background:#244b83;color:white}
+.main{margin-left:245px;padding:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:#64748b;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:25px}
+.card{background:white;padding:20px;border-radius:13px;
+box-shadow:0 2px 9px #00000009}
+.card small{color:#64748b}
+.number{font-size:29px;font-weight:bold;margin-top:12px}
+.section{background:white;padding:22px;border-radius:13px;margin-top:22px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
+.status{color:#087443;font-weight:bold}
+#message{margin-top:12px;color:#b42318;font-size:13px}
+@media(max-width:850px){
+.sidebar{position:relative;width:100%;height:auto;padding:17px}
+.sidebar .nav{display:inline-block;padding:9px;font-size:12px}
+.main{margin-left:0;padding:16px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.top{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:400px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+<h2>PAYTON MARKET</h2>
+<p class="muted">Acesso administrativo</p>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Email administrativo" required>
+<input id="password" type="password" placeholder="Palavra-passe" required>
+<button id="loginButton" type="submit">Entrar no painel</button>
+</form>
+<div id="message"></div>
+</div>
+
+<div id="panel">
+<aside class="sidebar">
+<div class="brand">PAYTON</div>
+<div class="sub">OWNER CONTROL CENTER</div>
+<div class="nav active">Dashboard</div>
+<div class="nav">Anúncios</div>
+<div class="nav">Utilizadores</div>
+<div class="nav">Lojas</div>
+<div class="nav">Denúncias</div>
+<div class="nav">Analytics</div>
+<div class="nav">Segurança</div>
+<div class="nav">Histórico</div>
+</aside>
+
+<main class="main">
+<div class="top">
+<div>
+<h2>Dashboard geral</h2>
+<p class="muted">Centro de controlo da PAYTON MARKET</p>
+</div>
+<div>
+<button id="refresh">Atualizar dados</button>
+<button id="logout" style="background:#475569">Sair</button>
+</div>
+</div>
+
+<div class="cards">
+<div class="card"><small>Utilizadores</small><div class="number" id="profiles">—</div></div>
+<div class="card"><small>Anúncios</small><div class="number" id="listings">—</div></div>
+<div class="card"><small>Publicidade</small><div class="number" id="ads">—</div></div>
+<div class="card"><small>Denúncias</small><div class="number" id="reports">—</div></div>
+<div class="card"><small>Lojas</small><div class="number" id="shops">—</div></div>
+<div class="card"><small>Outras lojas</small><div class="number" id="stores">—</div></div>
+<div class="card"><small>Registos administrativos</small><div class="number" id="admin_logs">—</div></div>
+<div class="card"><small>Auditorias</small><div class="number" id="admin_audit">—</div></div>
+</div>
+
+<div class="section">
+<h3>Estado das tabelas</h3>
+<p class="muted">Informações consultadas diretamente no Supabase.</p>
+<table>
+<thead><tr><th>Tabela</th><th>Registos</th><th>Estado</th></tr></thead>
+<tbody id="tableResults">
+<tr><td colspan="3">A aguardar ligação...</td></tr>
+</tbody>
+</table>
+<p class="muted" id="updated">Ainda sem atualização.</p>
+</div>
+
+<div class="section">
+<h3>Segurança</h3>
+<p class="muted">Acesso autenticado pelo Supabase. As políticas RLS da base de dados devem limitar estas consultas ao proprietário autorizado.</p>
+<p id="account" class="muted"></p>
+</div>
+</main>
+</div>
+
+<script type="module">
+const SUPABASE_URL = "https://mayton-marketplace-nine.vercel.app";
+const SUPABASE_ANON_KEY = "sb_publishable_lR8TJYpxBw7kgxSwrsDYgA_hfPSmw7a";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const tables = [
+  "profiles","listings","ads","reports",
+  "shops","stores","admin_logs","admin_audit"
+];
+
+const login = document.getElementById("login");
+const panel = document.getElementById("panel");
+const message = document.getElementById("message");
+
+function showError(text){
+  message.textContent = text;
+}
+
+async function loadDashboard(){
+  const tbody = document.getElementById("tableResults");
+  tbody.innerHTML = "";
+  document.getElementById("refresh").disabled = true;
+
+  for(const table of tables){
+    const {count,error} = await client
+      .from(table)
+      .select("*",{count:"exact",head:true});
+
+    const row = document.createElement("tr");
+    const name = document.createElement("td");
+    const total = document.createElement("td");
+    const status = document.createElement("td");
+
+    name.textContent = table;
+
+    if(error){
+      total.textContent = "Indisponível";
+      status.textContent = "Verificar permissões";
+      status.style.color = "#b42318";
+      document.getElementById(table).textContent = "—";
+    }else{
+      total.textContent = count ?? 0;
+      status.textContent = "Ligado";
+      status.className = "status";
+      document.getElementById(table).textContent = count ?? 0;
+    }
+
+    row.append(name,total,status);
+    tbody.appendChild(row);
+  }
+
+  document.getElementById("updated").textContent =
+    "Última atualização: "+new Date().toLocaleString("pt-PT");
+
+  document.getElementById("refresh").disabled = false;
+}
+
+async function openPanel(user){
+  login.style.display = "none";
+  panel.style.display = "block";
+  document.getElementById("account").textContent =
+    "Conta autenticada: "+user.email;
+  await loadDashboard();
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  message.textContent = "A verificar acesso...";
+  const {data,error} = await client.auth.signInWithPassword({
+    email:document.getElementById("email").value,
+    password:document.getElementById("password").value
+  });
+
+  if(error){
+    showError("Não foi possível entrar: "+error.message);
+    return;
+  }
+
+  await openPanel(data.user);
+});
+
+document.getElementById("refresh").addEventListener("click",loadDashboard);
+
+document.getElementById("logout").addEventListener("click",async()=>{
+  await client.auth.signOut();
+  panel.style.display = "none";
+  login.style.display = "block";
+  document.getElementById("loginForm").reset();
+});
+
+const {data:{session}} = await client.auth.getSession();
+
+if(session){
+  await openPanel(session.user);
+}
+</script>
+</body>
+  </html>
+  
