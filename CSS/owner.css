@@ -1,0 +1,47 @@
+
+/* PAYTON OWNER CONTROL CENTER */
+
+:root {
+  --payton-blue: #0755b8;
+  --payton-dark: #082b59;
+  --payton-light: #f1f5fb;
+  --payton-white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--payton-light);
+  color: var(--payton-dark);
+}
+
+.owner-header {
+  background: var(--payton-dark);
+  color: var(--payton-white);
+  padding: 20px;
+}
+
+.owner-container {
+  padding: 20px;
+}
+
+.owner-card {
+  background: var(--payton-white);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+.owner-card h2 {
+  color: var(--payton-blue);
+}
+
+.owner-button {
+  background: var(--payton-blue);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  }
