@@ -1,0 +1,14 @@
+PAYTON-MARKET/
+│
+├── index.html
+├── css/
+│   ├── style.css
+│   └── owner.css
+│
+├── js/
+│   ├── app.js
+│   ├── supabase.js
+│   └── owner.js
+│
+└── owner/
+    └── index.html
